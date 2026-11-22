@@ -5,7 +5,7 @@
   let loading = null;
 
   // ---------- see-through gradient stops turn white ----------
-  // Keydown's styles fade to "transparent", which reads as black on a dark page. Beta wants those fades white, so every style
+  // Keydown's styles fade to "transparent", which reads as black on a dark page. Beta and Mintcode want those fades white, so every style
   // sheet Keydown puts on the page is rewritten once: see-through gradient stops become white (the same rule the old local copy of Keydown had).
   // Left alone: mask gradients, hard-edged px/em stops (dots, stripes, hatches) and glints that are already white.
   const CLEAR = [/\btransparent\b/g, /rgba?\(\s*[\d.]+[ ,]+[\d.]+[ ,]+[\d.]+[ ,/]+0(?:\.0+)?%?\s*\)/g, /#(?:[0-9a-fA-F]{3}0|[0-9a-fA-F]{6}00)(?![0-9a-fA-F])/g];
