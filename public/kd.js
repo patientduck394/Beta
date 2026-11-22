@@ -3,6 +3,84 @@
 (() => {
   'use strict';
   let loading = null;
+
+  // ---------- see-through gradient stops turn white ----------
+  // Keydown's styles fade to "transparent", which reads as black on a dark page. Beta wants those fades white, so every style
+  // sheet Keydown puts on the page is rewritten once: see-through gradient stops become white (the same rule the old local copy of Keydown had).
+  // Left alone: mask gradients, hard-edged px/em stops (dots, stripes, hatches) and glints that are already white.
+  const CLEAR = [/\btransparent\b/g, /rgba?\(\s*[\d.]+[ ,]+[\d.]+[ ,]+[\d.]+[ ,/]+0(?:\.0+)?%?\s*\)/g, /#(?:[0-9a-fA-F]{3}0|[0-9a-fA-F]{6}00)(?![0-9a-fA-F])/g];
+  const UNIT = /\d(?:px|em|rem|vw|vh|ch|pt)\b/;
+  const COLOR_AT = /^\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|black)/;
+  const parseColor = (c) => {
+    let m = /^#([0-9a-fA-F]{3,8})$/.exec(c);
+    if (m) {
+      let h = m[1];
+      if (h.length === 3 || h.length === 4) h = h.replace(/./g, (x) => x + x);
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    m = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(c);
+    if (m) return [+m[1], +m[2], +m[3]];
+    return c === 'black' ? [0, 0, 0] : null;
+  };
+  const splitTop = (body) => {
+    const parts = [];
+    let d = 0, cur = '';
+    for (const ch of body) {
+      d += (ch === '(') - (ch === ')');
+      if (ch === ',' && d === 0) { parts.push(cur); cur = ''; } else cur += ch;
+    }
+    parts.push(cur);
+    return parts;
+  };
+  const colorEnd = (t) => {
+    const m = /^(#[0-9a-fA-F]{3,8}|[a-zA-Z]+)/.exec(t);
+    if (!m) return 0;
+    let i = m[0].length;
+    if (t[i] === '(') {
+      let d = 0;
+      while (i < t.length) { d += (t[i] === '(') - (t[i] === ')'); i++; if (d === 0) break; }
+    }
+    return i;
+  };
+  const isClear = (x) => { const w = x.trim().split(' ')[0]; return CLEAR.some((rx) => { rx.lastIndex = 0; const m = rx.exec(w); return m && m[0] === w; }); };
+  function whiten(css) {
+    const GRAD = /(?:repeating-)?(?:linear|radial|conic)-gradient\(/g;
+    let out = '', last = 0, m;
+    while ((m = GRAD.exec(css))) {
+      const a = m.index;
+      let i = GRAD.lastIndex, d = 1;
+      while (i < css.length && d) { d += (css[i] === '(') - (css[i] === ')'); i++; }
+      const open = GRAD.lastIndex, body = css.slice(open, i - 1);
+      GRAD.lastIndex = i;
+      if (css.slice(Math.max(css.lastIndexOf(';', a), css.lastIndexOf('{', a)), a).includes('mask')) continue;
+      const parts = splitTop(body);
+      const solid = parts.slice(1).filter((x) => COLOR_AT.test(x) && !isClear(x)).map((x) => parseColor(x.trim().slice(0, colorEnd(x.trim())))).filter(Boolean);
+      if (solid.length && solid.every((c) => c[0] >= 240 && c[1] >= 240 && c[2] >= 240)) continue;
+      let changed = false;
+      const next = parts.map((part) => {
+        if (UNIT.test(part)) return part;
+        let r = part;
+        for (const rx of CLEAR) r = r.replace(rx, () => { changed = true; return '#ffffff'; });
+        return r;
+      });
+      if (!changed) continue;
+      out += css.slice(last, open) + next.join(',') + ')';
+      last = i;
+    }
+    return out + css.slice(last);
+  }
+  const whitened = new WeakSet();
+  function whitenSheet(el) {
+    if (!el || el.localName !== 'style' || whitened.has(el)) return;
+    whitened.add(el);
+    const t = el.textContent;
+    if (t && t.indexOf('gradient') >= 0 && t.length > 2000) { const w = whiten(t); if (w !== t) el.textContent = w; }
+  }
+  try {
+    new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach(whitenSheet))).observe(document.head, { childList: true });
+    document.head.querySelectorAll('style').forEach(whitenSheet);
+  } catch (e) {}
+
   const load = () => {
     if (window.Keydown) return Promise.resolve(window.Keydown);
     if (loading) return loading;
