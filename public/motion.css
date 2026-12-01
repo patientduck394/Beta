@@ -1,0 +1,129 @@
+/* =====================================================================
+   Beta: motion, the Phosphor "vibe" and a proper spacing rhythm.
+   Loaded after style.css, so everything here only adds to it: springy entrances, soft lifts on hover, rounder softer surfaces,
+   DM Sans, and the same breathing room between every block, label, field and button.
+   ===================================================================== */
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/dm-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/dm-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  --bt-spring: cubic-bezier(.2, 1.3, .4, 1);
+  --bt-ease: cubic-bezier(.22, 1, .36, 1);
+  --bt-radius: 18px;
+  --bt-shadow: 0 1px 2px rgba(30, 50, 10, .06), 0 8px 24px rgba(30, 50, 10, .06);
+  --bt-shadow-up: 0 2px 4px rgba(30, 50, 10, .08), 0 14px 32px rgba(30, 50, 10, .12);
+  --radius: 18px;
+}
+:root[data-theme="dark"] { --bt-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); --bt-shadow-up: 0 2px 4px rgba(0, 0, 0, .35), 0 14px 32px rgba(0, 0, 0, .4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bt-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); --bt-shadow-up: 0 2px 4px rgba(0, 0, 0, .35), 0 14px 32px rgba(0, 0, 0, .4); } }
+body { font-family: 'DM Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; }
+
+/* ---------- soft surfaces ---------- */
+.card { border-width: 1px; box-shadow: var(--bt-shadow); transition: box-shadow .25s var(--bt-ease), transform .25s var(--bt-ease), border-color .2s ease; }
+.top { border-bottom-width: 1px; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+input, textarea, select { border-width: 1px; border-radius: 14px; transition: border-color .15s ease, box-shadow .2s ease, background-color .15s ease; }
+input:focus, textarea:focus, select:focus { outline: 0; border-color: var(--lime-d); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 30%, transparent); }
+.btn { border-width: 1px; transition: transform .18s var(--bt-spring), filter .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--lime) 40%, transparent); filter: none; }
+.btn.ghost:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .08); }
+.btn:active { transform: scale(.95); box-shadow: none; }
+
+/* ---------- spacing: the same rhythm everywhere (a block is 16px from the next, a label 6px from its field) ---------- */
+h1, h2, h3 { margin: 0 0 .6em; letter-spacing: -.01em; }
+#app > * + * { margin-top: 16px; }
+#app > h1 + p, #app > h1 + .muted, #app > h2 + p { margin-top: 0; }
+#app > h1, #app > h2 { margin-bottom: 12px; }
+#app > .tabs + *, #app > .card + .tabs, #app > .tabs { margin-top: 16px; }
+.tabs { margin-bottom: 16px; flex-wrap: wrap; }
+label { margin: 18px 0 6px; }
+label:first-child { margin-top: 0; }
+.formcard { padding: 24px 26px; }
+.formcard > * + * { margin-top: 0; }
+.formcard h1 { margin: 0 0 8px; }
+.formcard > p { margin: 8px 0 14px; line-height: 1.55; }
+.formcard h2 { margin: 36px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+.formcard h1 + p + h2, .formcard h1 + h2 { margin-top: 24px; }
+.formcard p:has(> .btn:first-child), .formcard .rowbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0 6px; }
+.formcard select, .formcard input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]), .formcard textarea { margin: 0 0 4px; }
+.formcard .row2 { display: flex; gap: 10px; margin: 0 0 10px; }
+.formcard .row2 input { margin: 0; }
+.formcard .swatches, .formcard .bannerpick { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
+.formcard .avrow { display: flex; align-items: center; gap: 18px; margin: 12px 0 8px; }
+.formcard .avrow .muted { margin-top: 8px; }
+.formcard .err:not(:empty) { margin-top: 10px; }
+.formcard .muted.small { margin: 6px 0 10px; line-height: 1.5; }
+.formcard hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.card.pad16, .pad16 { padding: 16px 18px; }
+.post { padding: 16px 18px; gap: 14px; }
+.post .acts { margin-top: 10px; }
+.post p, .post .body { margin: 4px 0 0; line-height: 1.55; }
+.post .meta, .post .head { margin-bottom: 2px; }
+.tabs a { padding: 7px 18px; transition: background-color .15s ease, color .15s ease, transform .18s var(--bt-spring); }
+.tabs a:hover { transform: translateY(-1px); }
+.tabs a:active { transform: scale(.95); }
+#side { display: flex; flex-direction: column; gap: 16px; }
+#side > .card { margin: 0; padding: 18px 20px; }
+#side h2, #side h3 { margin-bottom: 12px; }
+#side .card h2, #side .card h3 { margin: 0 0 10px; }
+#side .card p { margin: 0 0 10px; line-height: 1.5; }
+#side .card p:last-child { margin-bottom: 0; }
+.search + * { margin-left: 0; }
+form.row, .searchrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 16px; }
+#app form:has(> input[type=search]), #app form:has(> input[type=text]):not(.formcard):not(.compose) { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#app > form + .tabs { margin-top: 16px; }
+.grid, .outlets, .cards, .ogrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: stretch; }
+.grid > .card, .outlets > .card, .cards > .card, .ogrid > .card { margin: 0 !important; }
+#app > .card + .card { margin-top: 16px; }
+
+/* ---------- entrances ---------- */
+@keyframes bt-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes bt-pop { from { opacity: 0; transform: scale(.9) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes bt-fade { from { opacity: 0; } }
+@keyframes bt-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes bt-shimmer { to { background-position: -200% 0; } }
+@keyframes bt-heart { 0% { transform: scale(1); } 35% { transform: scale(1.45) rotate(-8deg); } 70% { transform: scale(.92); } 100% { transform: scale(1); } }
+@keyframes bt-toast { from { opacity: 0; transform: translate(-50%, 18px) scale(.94); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+.top { animation: bt-drop .5s var(--bt-spring) both; }
+#app > * { animation: bt-rise .5s var(--bt-spring) both; }
+#app > *:nth-child(2) { animation-delay: .05s; } #app > *:nth-child(3) { animation-delay: .1s; } #app > *:nth-child(4) { animation-delay: .15s; } #app > *:nth-child(5) { animation-delay: .2s; } #app > *:nth-child(n+6) { animation-delay: .25s; }
+#side > * { animation: bt-rise .55s var(--bt-spring) both; }
+#side > *:nth-child(1) { animation-delay: .12s; } #side > *:nth-child(2) { animation-delay: .18s; } #side > *:nth-child(3) { animation-delay: .24s; } #side > *:nth-child(n+4) { animation-delay: .3s; }
+/* every post slides up, one after another (the first dozen; the rest simply appear) */
+.post { animation: bt-rise .5s var(--bt-spring) both; }
+.post:nth-child(2) { animation-delay: .04s; } .post:nth-child(3) { animation-delay: .08s; } .post:nth-child(4) { animation-delay: .12s; } .post:nth-child(5) { animation-delay: .16s; } .post:nth-child(6) { animation-delay: .2s; }
+.post:nth-child(7) { animation-delay: .24s; } .post:nth-child(8) { animation-delay: .28s; } .post:nth-child(9) { animation-delay: .32s; } .post:nth-child(10) { animation-delay: .36s; } .post:nth-child(n+11) { animation-delay: .4s; }
+#side .card .tl a, #side li { transition: transform .2s var(--bt-spring), color .15s ease; }
+#side a:hover { transform: translateX(3px); }
+.p-load, .pad.muted { background: linear-gradient(90deg, transparent 25%, color-mix(in srgb, var(--lime) 18%, transparent) 50%, transparent 75%); background-size: 200% 100%; animation: bt-shimmer 1.4s linear infinite; border-radius: 14px; }
+
+/* ---------- things that react ---------- */
+.post { transition: background-color .2s ease; }
+.post:hover { background: color-mix(in srgb, var(--lime-ll) 60%, transparent); }
+.av { transition: transform .25s var(--bt-spring), box-shadow .2s ease; }
+a:hover > .av, .av:hover { transform: scale(1.08) rotate(-3deg); box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
+.act { transition: transform .18s var(--bt-spring), color .15s ease, background-color .15s ease; border-radius: 99px; }
+.act:hover { transform: scale(1.15); background: color-mix(in srgb, var(--lime) 18%, transparent); }
+.act:active { transform: scale(.88); }
+.act.liked svg, .act.liked .ic, .act.liked > span:first-child { animation: bt-heart .5s var(--bt-spring); }
+.act.on svg, .act.on .ic { animation: bt-heart .45s var(--bt-spring); }
+#nav a, #nav button { transition: transform .18s var(--bt-spring), background-color .15s ease; }
+#nav a:hover, #nav button:hover { transform: translateY(-2px); }
+#nav a:active, #nav button:active { transform: scale(.9); }
+.brand img { transition: transform .5s var(--bt-spring); }
+.brand:hover img { transform: rotate(-12deg) scale(1.1); }
+.chip, .fchip, .sw, .bn { transition: transform .18s var(--bt-spring), box-shadow .2s ease, background-color .15s ease, border-color .15s ease; }
+.chip:hover, .fchip:hover, .sw:hover, .bn:hover { transform: translateY(-2px) scale(1.04); }
+.sw.sel, .bn.sel { animation: bt-pop .3s var(--bt-spring); }
+.card:is(a, [role=link], .click, .outlet):hover { transform: translateY(-3px); box-shadow: var(--bt-shadow-up); }
+
+/* ---------- popups, sheets, dialogs and the toast ---------- */
+.pop, .navmenu > :not(summary), .filterpop { animation: bt-pop .22s var(--bt-spring) both; transform-origin: top right; box-shadow: var(--bt-shadow-up); }
+.modal, .sheet { animation: bt-pop .3s var(--bt-spring) both; box-shadow: var(--bt-shadow-up); }
+.modal-bg, .overlay, .backdrop { animation: bt-fade .2s ease both; }
+#toast { transition: opacity .25s ease, transform .3s var(--bt-spring); border-radius: 999px; box-shadow: var(--bt-shadow-up); }
+#toast.show, #toast:not(:empty) { animation: bt-toast .4s var(--bt-spring) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .top, #app > *, #side > *, .post, .pop, .navmenu > *, .filterpop, .modal, .sheet, #toast, .p-load, .pad.muted, .act.liked *, .act.on *, .sw.sel, .bn.sel { animation: none !important; }
+  .btn, .card, .av, .act, .tabs a, .chip, .fchip, .sw, .bn, #nav a, #nav button, .brand img { transition: none !important; }
+}
