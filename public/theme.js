@@ -3,7 +3,8 @@
 (function () {
   try {
     var t = localStorage.getItem('beta_theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    // Phosphor's look is dark: that is the start, unless this browser chose light
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
   } catch (e) {}
 
   // ---- instance themes: a color scheme, an icon (favicon + top-left) and a title (top-left + page title) ----
@@ -44,14 +45,14 @@
     var lightL = c[2] > 55 ? c[2] : Math.max(c[2], 36);
     var light = {
       lime: hsl(h, s, lightL), d: hsl(h, s, 30), dd: hsl(h, s, 20), l: hsl(h, 70 * ts, 92), ll: hsl(h, 70 * ts, 96),
-      ink: hsl(h, 40 * ts, 9), muted: hsl(h, 16 * ts, 40), line: hsl(h, 35 * ts, 86), bg: hsl(h, 45 * ts, 98), card: '#ffffff',
+      ink: '#1c1d22', muted: '#666977', line: 'rgba(0,0,0,.08)', bg: '#f2f3f5', card: '#ffffff',
       av: hsl(h, 80 * ts, 80),
       on: onColor(h, s, lightL, ts)
     };
     var dk = hsl(h, Math.max(s, 55), Math.max(darkL, 64));
     var dark = {
       lime: dk, d: dk, dd: hsl(h, mono ? 0 : Math.max(s, 55), 82), l: hsl(h, 45 * ts, 15), ll: hsl(h, 45 * ts, 10),
-      ink: hsl(h, 35 * ts, 92), muted: hsl(h, 15 * ts, 66), line: hsl(h, 35 * ts, 20), bg: hsl(h, 45 * ts, 6), card: hsl(h, 40 * ts, 9), av: hsl(h, 70 * ts, 74), on: hsl(h, 60 * ts, 8)
+      ink: '#e8e9ef', muted: '#9a9cab', line: 'rgba(255,255,255,.07)', bg: '#0d0d13', card: '#14141b', av: hsl(h, 70 * ts, 74), on: hsl(h, 60 * ts, 8)
     };
     if (mono) { dark.lime = '#e4e4e7'; dark.d = '#e4e4e7'; dark.dd = '#f4f4f5'; }
     return { light: light, dark: dark };

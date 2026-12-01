@@ -177,10 +177,10 @@
     get: () => { try { return localStorage.getItem(THEME_KEY) || ''; } catch (e) { return ''; } },
     set: (v) => { try { v ? localStorage.setItem(THEME_KEY, v) : localStorage.removeItem(THEME_KEY); } catch (e) {} },
   };
-  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : true; };
   function setTheme(t) {
     themeStore.set(t === 'auto' ? '' : t);
-    if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');   // Beta wears Phosphor's look: dark is the start (and what Auto means)
     window.dispatchEvent(new Event('kd-recolor'));
     document.querySelectorAll('.themebtn').forEach((b) => b.replaceWith(themeBtn()));
   }
@@ -2038,7 +2038,7 @@
     const d = store.get('beta_density') || 'comfortable';
     const fs = store.get('beta_fs');
     if (fs === 'large' || fs === 'xl') document.documentElement.setAttribute('data-fs', fs); else document.documentElement.removeAttribute('data-fs');
-    if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');   // Beta wears Phosphor's look: dark is the start (and what Auto means)
     window.dispatchEvent(new Event('kd-recolor'));
     if (d === 'compact') document.documentElement.setAttribute('data-density', 'compact'); else document.documentElement.removeAttribute('data-density');
   }
