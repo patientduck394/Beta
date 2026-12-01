@@ -19,27 +19,26 @@
   color-scheme: dark;
   --bg: #0d0d13; --card: #14141b; --bt-raise: #1c1c26; --bt-input: #0f0f15; --bt-hover: rgba(255, 255, 255, .05);
   --ink: #e8e9ef; --muted: #9a9cab; --line: rgba(255, 255, 255, .07);
-  --lime: #03cfa4; --lime-d: #2de0bb; --lime-dd: #7ff0d6; --lime-l: rgba(3, 207, 164, .15); --lime-ll: rgba(3, 207, 164, .07);
-  --on-lime: #04241c; --red: #f0544c;
+  --lime: #b6f04a; --lime-d: #b6f04a; --lime-dd: #d6fa8c; --lime-l: rgba(182, 240, 74, .15); --lime-ll: rgba(182, 240, 74, .07);
+  --on-lime: #1d3205; --red: #ff8b82;
 }
 /* ---------- and its light ---------- */
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f2f3f5; --card: #ffffff; --bt-raise: #ebedf0; --bt-input: #f2f3f5; --bt-hover: rgba(0, 0, 0, .045);
   --ink: #1c1d22; --muted: #666977; --line: rgba(0, 0, 0, .08);
-  --lime: #03cfa4; --lime-d: #078a6f; --lime-dd: #045f4d; --lime-l: rgba(3, 207, 164, .16); --lime-ll: rgba(3, 207, 164, .08);
-  --on-lime: #04241c; --red: #d23c35;
+  --lime: #a3e635; --lime-d: #4d7c0f; --lime-dd: #2f5008; --lime-l: rgba(163, 230, 53, .22); --lime-ll: rgba(163, 230, 53, .1);
+  --on-lime: #1d3205; --red: #c2413a;
 }
 body { font-family: 'DM Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; background: var(--bg); }
 button, input, select, textarea { font-family: inherit; }
-::selection { background: rgba(3, 207, 164, .3); }
+::selection { background: color-mix(in srgb, var(--lime) 30%, transparent); }
 
 /* ---------- surfaces: tone tells things apart, not borders ---------- */
 .card { border: 0; box-shadow: none; border-radius: 16px; }
 .search input { background-color: var(--bt-raise); }
 .top { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .brand { color: var(--ink); }
-.brand img { filter: hue-rotate(95deg) saturate(1.1); }
 input, textarea, select { border: 0; background-color: var(--bt-input); color: var(--ink); border-radius: 10px; transition: box-shadow .15s var(--bt-ease), background-color .15s var(--bt-ease); }
 select { background-color: var(--bt-input); }
 input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 80%, transparent); }
